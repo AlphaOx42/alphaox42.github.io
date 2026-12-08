@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LazyVim quick ref | AlphaOx42 lab notes</title>
+  <meta name="description" content="LazyVim 16 keymaps with the Snacks picker, the extras for C/C++, Python, Markdown and Claude Code, config snippets and links.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script src="../assets/js/filter.js" defer></script>
+</head>
+<body style="--accent: var(--green)">
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner wrap">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>AlphaOx42</a>
+      <nav aria-label="Topics">
+        <ul class="nav-links">
+          <li><a href="../networking/">Networking</a></li>
+          <li><a href="../embedded-linux/">Embedded Linux</a></li>
+          <li><a href="../devops/">DevOps</a></li>
+          <li><a href="../quickref/" aria-current="page">Quick refs</a></li>
+        </ul>
+      </nav>
+      <a class="nav-gh" href="https://github.com/AlphaOx42/alphaox42.github.io">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href="../">All topics</a></li>
+          <li><a href="./">Quick refs</a></li>
+          <li aria-current="page">LazyVim</li>
+        </ol>
+      </nav>
+      <h1>LazyVim</h1>
+      <p class="lead">The keys used most, the extras of this setup, and where config goes. Space is the leader key.</p>
+      <p class="status status-live"><span class="led"></span>Checked against LazyVim 16.0.0 and Neovim 0.12.4, December 2026</p>
+    </div>
+
+    <nav aria-label="Sections">
+      <ul class="toc">
+        <li><a href="#setup">Setup</a></li>
+        <li><a href="#find">Find</a></li>
+        <li><a href="#pickers">Pickers</a></li>
+        <li><a href="#move">Move</a></li>
+        <li><a href="#buffers">Buffers</a></li>
+        <li><a href="#windows">Windows</a></li>
+        <li><a href="#editing">Editing</a></li>
+        <li><a href="#completion">Completion</a></li>
+        <li><a href="#lsp">LSP</a></li>
+        <li><a href="#diagnostics">Diagnostics</a></li>
+        <li><a href="#git">Git</a></li>
+        <li><a href="#textobjects">Text objects</a></li>
+        <li><a href="#toggles">Toggles</a></li>
+        <li><a href="#session">Terminal</a></li>
+        <li><a href="#extras">Extras</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#config">Config</a></li>
+        <li><a href="#links">Links</a></li>
+      </ul>
+    </nav>
+
+    <section class="section" aria-labelledby="setup">
+      <h2 id="setup">This setup</h2>
+      <dl class="facts">
+        <dt>Leader</dt><dd><kbd>Space</kbd> (local leader <kbd>\</kbd>)</dd>
+        <dt>Picker and explorer</dt><dd>Snacks, the default for new LazyVim installs</dd>
+        <dt>Completion</dt><dd>blink.cmp</dd>
+        <dt>Extras</dt><dd><code>ai.claudecode</code>, <code>lang.clangd</code>, <code>lang.markdown</code>, <code>lang.python</code>, <code>ui.mini-animate</code></dd>
+      </dl>
+      <p>Press <kbd>Space</kbd> and wait: which-key shows every group. <kbd>Space</kbd><kbd>?</kbd> lists the keys of the current buffer, and <kbd>Space</kbd><kbd>s</kbd><kbd>k</kbd> searches all keymaps.</p>
+      <p>A single key in brackets after an action, such as <em>(<kbd>R</kbd> for cwd only)</em>, replaces the last key of the sequence.</p>
+      <p><strong>Root dir</strong> is the project root: the LSP workspace, else the folder that holds <code>.git</code>, else the current directory. Keys marked <em>cwd</em> use Neovim's current directory instead.</p>
+    </section>
+
+    <div class="filter" hidden>
+      <label for="filter">Filter keymaps</label>
+      <input id="filter" type="search" autocomplete="off" spellcheck="false" placeholder="grep, buffer, gd, Space f">
+      <span class="filter-hint">Press <kbd>/</kbd> to jump here.</span>
+    </div>
+    <p id="filter-empty" class="filter-empty" hidden role="status"></p>
+
+    <section class="section" data-filter-section aria-labelledby="find">
+      <h2 id="find">Find files and text</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>Space</kbd></span></td><td>Find files (root dir)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>f</kbd><kbd>F</kbd></span></td><td>Find files (cwd)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>f</kbd><kbd>g</kbd></span></td><td>Find files tracked by git</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>f</kbd><kbd>r</kbd></span></td><td>Recent files (<kbd>R</kbd> for cwd only)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>f</kbd><kbd>c</kbd></span></td><td>Find a Neovim config file</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>f</kbd><kbd>p</kbd></span></td><td>Projects</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>,</kbd></span></td><td>Switch buffer</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>/</kbd></span></td><td>Grep (root dir)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>G</kbd></span></td><td>Grep (cwd)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>w</kbd></span></td><td>Grep the word under the cursor, or the selection (<kbd>W</kbd> for cwd)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>b</kbd></span></td><td>Search lines of the current buffer</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>B</kbd></span></td><td>Grep open buffers</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>r</kbd></span></td><td>Search and replace across files (grug-far)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>R</kbd></span></td><td>Resume the last picker</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>e</kbd></span></td><td>File explorer (root dir; <kbd>E</kbd> for cwd)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>f</kbd><kbd>n</kbd></span></td><td>New file</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="pickers">
+      <h2 id="pickers">Pickers for everything else</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>k</kbd></span></td><td>Keymaps</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>?</kbd></span></td><td>Keymaps of this buffer (which-key)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>h</kbd></span></td><td>Help pages</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>M</kbd></span></td><td>Man pages</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>:</kbd></span></td><td>Command history</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>C</kbd></span></td><td>Commands</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>d</kbd></span></td><td>Diagnostics (<kbd>D</kbd> for this buffer only)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>s</kbd></span></td><td>LSP symbols in this file (<kbd>S</kbd> for the workspace)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>t</kbd></span></td><td>TODO comments (<kbd>T</kbd> for TODO, FIX and FIXME only)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>j</kbd></span></td><td>Jump list</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>m</kbd></span></td><td>Marks</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>u</kbd></span></td><td>Undo tree</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>s</kbd><kbd>q</kbd></span></td><td>Quickfix list (<kbd>l</kbd> for the location list)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>n</kbd></span></td><td>Notification history</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>n</kbd></span></td><td>Dismiss all notifications</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>C</kbd></span></td><td>Colorschemes</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="move">
+      <h2 id="move">Move around</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>s</kbd></span></td><td>Flash: type a few characters, then the label of the place to jump to</td></tr>
+          <tr><td><span class="seq"><kbd>S</kbd></span></td><td>Flash Treesitter: select a syntax node by its label</td></tr>
+          <tr><td><span class="seq"><kbd>r</kbd></span></td><td>Remote Flash: act on a far place without moving <span class="mode">after an operator, e.g. <code>yr</code></span></td></tr>
+          <tr><td><span class="seq"><kbd>R</kbd></span></td><td>Treesitter search <span class="mode">after an operator or in visual mode</span></td></tr>
+          <tr><td><span class="seq"><kbd>Ctrl+s</kbd></span></td><td>Turn Flash labels on or off while searching with <kbd>/</kbd></td></tr>
+          <tr><td><span class="seq"><kbd>]</kbd><kbd>]</kbd></span><span class="or">or</span><span class="seq"><kbd>[</kbd><kbd>[</kbd></span></td><td>Next or previous reference of the word under the cursor</td></tr>
+          <tr><td><span class="seq"><kbd>]</kbd><kbd>t</kbd></span><span class="or">or</span><span class="seq"><kbd>[</kbd><kbd>t</kbd></span></td><td>Next or previous TODO comment</td></tr>
+          <tr><td><span class="seq"><kbd>]</kbd><kbd>q</kbd></span><span class="or">or</span><span class="seq"><kbd>[</kbd><kbd>q</kbd></span></td><td>Next or previous quickfix entry</td></tr>
+          <tr><td><span class="seq"><kbd>j</kbd></span><span class="or">or</span><span class="seq"><kbd>k</kbd></span></td><td>Move by screen line through wrapped text, unless a count is given</td></tr>
+          <tr><td><span class="seq"><kbd>n</kbd></span><span class="or">or</span><span class="seq"><kbd>N</kbd></span></td><td>Next or previous match, always forward or backward whatever the search direction</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="buffers">
+      <h2 id="buffers">Buffers</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Shift+h</kbd></span><span class="or">or</span><span class="seq"><kbd>Shift+l</kbd></span></td><td>Previous or next buffer (also <kbd>[</kbd><kbd>b</kbd> and <kbd>]</kbd><kbd>b</kbd>)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>b</kbd><kbd>b</kbd></span></td><td>Switch to the other buffer (also <kbd>Space</kbd><kbd>`</kbd>)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>b</kbd><kbd>d</kbd></span></td><td>Delete buffer, keep the window layout</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>b</kbd><kbd>D</kbd></span></td><td>Delete buffer and its window</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>b</kbd><kbd>o</kbd></span></td><td>Delete all other buffers</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>b</kbd><kbd>i</kbd></span></td><td>Delete buffers not shown in any window</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>b</kbd><kbd>p</kbd></span></td><td>Pin buffer (<kbd>P</kbd> deletes all unpinned buffers)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>b</kbd><kbd>r</kbd></span><span class="or">or</span><span class="seq"><kbd>l</kbd></span></td><td>Delete buffers to the right or to the left</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>b</kbd><kbd>j</kbd></span></td><td>Pick a buffer by its letter in the tab line</td></tr>
+          <tr><td><span class="seq"><kbd>[</kbd><kbd>B</kbd></span><span class="or">or</span><span class="seq"><kbd>]</kbd><kbd>B</kbd></span></td><td>Move the buffer left or right in the tab line</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="windows">
+      <h2 id="windows">Windows and tabs</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Ctrl+h</kbd></span><span class="or">,</span><span class="seq"><kbd>Ctrl+j</kbd></span><span class="or">,</span><span class="seq"><kbd>Ctrl+k</kbd></span><span class="or">,</span><span class="seq"><kbd>Ctrl+l</kbd></span></td><td>Go to the window left, below, above, right</td></tr>
+          <tr><td><span class="seq"><kbd>Ctrl+arrow</kbd></span></td><td>Resize the window</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>-</kbd></span></td><td>Split below</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>|</kbd></span></td><td>Split to the right</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>w</kbd><kbd>d</kbd></span></td><td>Close window</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>w</kbd><kbd>m</kbd></span></td><td>Zoom window on or off (also <kbd>Space</kbd><kbd>u</kbd><kbd>Z</kbd>)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>z</kbd></span></td><td>Zen mode</td></tr>
+          <tr><td><span class="seq"><kbd>Ctrl+w</kbd><kbd>Space</kbd></span></td><td>Window mode: keep pressing window keys without <kbd>Ctrl+w</kbd></td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>Tab</kbd><kbd>Tab</kbd></span></td><td>New tab</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>Tab</kbd><kbd>]</kbd></span><span class="or">or</span><span class="seq"><kbd>[</kbd></span></td><td>Next or previous tab</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>Tab</kbd><kbd>d</kbd></span></td><td>Close tab (<kbd>o</kbd> closes all other tabs)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>Tab</kbd><kbd>f</kbd></span><span class="or">or</span><span class="seq"><kbd>l</kbd></span></td><td>First or last tab</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="editing">
+      <h2 id="editing">Editing</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Ctrl+s</kbd></span></td><td>Save file <span class="mode">normal, insert and visual mode</span></td></tr>
+          <tr><td><span class="seq"><kbd>Alt+j</kbd></span><span class="or">or</span><span class="seq"><kbd>Alt+k</kbd></span></td><td>Move the line or selection down or up</td></tr>
+          <tr><td><span class="seq"><kbd>&lt;</kbd></span><span class="or">or</span><span class="seq"><kbd>&gt;</kbd></span></td><td>Indent and keep the selection <span class="mode">visual mode</span></td></tr>
+          <tr><td><span class="seq"><kbd>g</kbd><kbd>c</kbd><kbd>c</kbd></span></td><td>Comment or uncomment the line (<kbd>g</kbd><kbd>c</kbd> plus a motion, or on a selection)</td></tr>
+          <tr><td><span class="seq"><kbd>g</kbd><kbd>c</kbd><kbd>o</kbd></span><span class="or">or</span><span class="seq"><kbd>O</kbd></span></td><td>Add a comment below or above</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>f</kbd></span></td><td>Format the buffer or the selection</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>F</kbd></span></td><td>Format code embedded in another language, such as code blocks in Markdown</td></tr>
+          <tr><td><span class="seq"><kbd>Esc</kbd></span></td><td>Leave the mode and clear search highlighting</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>.</kbd></span></td><td>Scratch buffer on or off (<kbd>Space</kbd><kbd>S</kbd> picks one)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>K</kbd></span></td><td>Man page for the word under the cursor (<code>keywordprg</code>)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="completion">
+      <h2 id="completion">Completion</h2>
+      <p>In insert mode, with blink.cmp.</p>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Ctrl+Space</kbd></span></td><td>Show the menu, or toggle the documentation</td></tr>
+          <tr><td><span class="seq"><kbd>Enter</kbd></span></td><td>Accept the selected item</td></tr>
+          <tr><td><span class="seq"><kbd>Ctrl+y</kbd></span></td><td>Select and accept</td></tr>
+          <tr><td><span class="seq"><kbd>Ctrl+n</kbd></span><span class="or">or</span><span class="seq"><kbd>Ctrl+p</kbd></span></td><td>Next or previous item (also <kbd>Down</kbd> and <kbd>Up</kbd>)</td></tr>
+          <tr><td><span class="seq"><kbd>Ctrl+e</kbd></span></td><td>Close the menu</td></tr>
+          <tr><td><span class="seq"><kbd>Tab</kbd></span><span class="or">or</span><span class="seq"><kbd>Shift+Tab</kbd></span></td><td>Next or previous snippet placeholder</td></tr>
+          <tr><td><span class="seq"><kbd>Ctrl+f</kbd></span><span class="or">or</span><span class="seq"><kbd>Ctrl+b</kbd></span></td><td>Scroll the documentation</td></tr>
+          <tr><td><span class="seq"><kbd>Ctrl+k</kbd></span></td><td>Signature help</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="lsp">
+      <h2 id="lsp">Code navigation and LSP</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>g</kbd><kbd>d</kbd></span></td><td>Go to definition</td></tr>
+          <tr><td><span class="seq"><kbd>g</kbd><kbd>D</kbd></span></td><td>Go to declaration</td></tr>
+          <tr><td><span class="seq"><kbd>g</kbd><kbd>r</kbd></span></td><td>References</td></tr>
+          <tr><td><span class="seq"><kbd>g</kbd><kbd>I</kbd></span></td><td>Go to implementation</td></tr>
+          <tr><td><span class="seq"><kbd>g</kbd><kbd>y</kbd></span></td><td>Go to type definition</td></tr>
+          <tr><td><span class="seq"><kbd>g</kbd><kbd>a</kbd><kbd>i</kbd></span><span class="or">or</span><span class="seq"><kbd>o</kbd></span></td><td>Incoming or outgoing calls</td></tr>
+          <tr><td><span class="seq"><kbd>K</kbd></span></td><td>Hover documentation</td></tr>
+          <tr><td><span class="seq"><kbd>g</kbd><kbd>K</kbd></span></td><td>Signature help</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>a</kbd></span></td><td>Code action</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>A</kbd></span></td><td>Source action, such as organize imports</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>r</kbd></span></td><td>Rename the symbol</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>R</kbd></span></td><td>Rename the file, and update imports where the server supports it</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>s</kbd></span></td><td>Symbol outline (Trouble)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>S</kbd></span></td><td>References, definitions and more (Trouble)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>c</kbd></span></td><td>Run code lens</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>l</kbd></span></td><td>LSP info</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>m</kbd></span></td><td>Mason: install language servers, formatters and linters</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>i</kbd></span></td><td>Show the highlight groups under the cursor (<kbd>I</kbd> shows the syntax tree)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="diagnostics">
+      <h2 id="diagnostics">Diagnostics and lists</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>d</kbd></span></td><td>Diagnostics of the current line</td></tr>
+          <tr><td><span class="seq"><kbd>]</kbd><kbd>d</kbd></span><span class="or">or</span><span class="seq"><kbd>[</kbd><kbd>d</kbd></span></td><td>Next or previous diagnostic</td></tr>
+          <tr><td><span class="seq"><kbd>]</kbd><kbd>e</kbd></span><span class="or">or</span><span class="seq"><kbd>[</kbd><kbd>e</kbd></span></td><td>Next or previous error</td></tr>
+          <tr><td><span class="seq"><kbd>]</kbd><kbd>w</kbd></span><span class="or">or</span><span class="seq"><kbd>[</kbd><kbd>w</kbd></span></td><td>Next or previous warning</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>x</kbd><kbd>x</kbd></span></td><td>Diagnostics in Trouble (<kbd>X</kbd> for this buffer only)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>x</kbd><kbd>q</kbd></span></td><td>Quickfix list on or off (<kbd>Q</kbd> in Trouble)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>x</kbd><kbd>l</kbd></span></td><td>Location list on or off (<kbd>L</kbd> in Trouble)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>x</kbd><kbd>t</kbd></span></td><td>TODO comments in Trouble (<kbd>T</kbd> for TODO, FIX and FIXME only)</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="git">
+      <h2 id="git">Git</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>g</kbd></span></td><td>Lazygit (root dir; <kbd>G</kbd> for cwd). Only mapped when <code>lazygit</code> is installed</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>s</kbd></span></td><td>Git status (<kbd>S</kbd> for the stash)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>d</kbd></span></td><td>Changed hunks (<kbd>D</kbd> diffs against origin)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>l</kbd></span></td><td>Git log (root dir; <kbd>L</kbd> for cwd)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>f</kbd></span></td><td>History of the current file</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>b</kbd></span></td><td>Blame: history of the current line</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>B</kbd></span></td><td>Open the file on the git host in a browser (<kbd>Y</kbd> copies the URL)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>i</kbd></span><span class="or">or</span><span class="seq"><kbd>p</kbd></span></td><td>GitHub issues or pull requests (needs the <code>gh</code> CLI)</td></tr>
+          <tr><td><span class="seq"><kbd>]</kbd><kbd>h</kbd></span><span class="or">or</span><span class="seq"><kbd>[</kbd><kbd>h</kbd></span></td><td>Next or previous hunk (<kbd>]</kbd><kbd>H</kbd> and <kbd>[</kbd><kbd>H</kbd> for the last and first)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>h</kbd><kbd>s</kbd></span></td><td>Stage the hunk or selection (<kbd>S</kbd> stages the whole buffer)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>h</kbd><kbd>u</kbd></span></td><td>Undo the last stage</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>h</kbd><kbd>r</kbd></span></td><td>Reset the hunk or selection (<kbd>R</kbd> resets the whole buffer)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>h</kbd><kbd>p</kbd></span></td><td>Preview the hunk inline</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>h</kbd><kbd>b</kbd></span></td><td>Blame the line (<kbd>B</kbd> blames the whole buffer)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>g</kbd><kbd>h</kbd><kbd>d</kbd></span></td><td>Diff against the index (<kbd>D</kbd> against <code>HEAD~</code>)</td></tr>
+          <tr><td><span class="seq"><kbd>i</kbd><kbd>h</kbd></span></td><td>Select the hunk as a text object, e.g. <code>dih</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="textobjects">
+      <h2 id="textobjects">Text objects</h2>
+      <p>After an operator such as <kbd>d</kbd>, <kbd>c</kbd> or <kbd>y</kbd>, or in visual mode. <kbd>a</kbd> takes the object with its surroundings, <kbd>i</kbd> only its inside. For example, <code>cif</code> rewrites a function body, <code>daa</code> deletes an argument with its comma, and <code>yag</code> copies the whole file.</p>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Object</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>f</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>f</kbd></span></td><td>Function</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>c</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>c</kbd></span></td><td>Class</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>a</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>a</kbd></span></td><td>Argument</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>o</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>o</kbd></span></td><td>Block, conditional or loop</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>u</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>u</kbd></span></td><td>Function call (<kbd>U</kbd> without a dot in the name)</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>q</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>q</kbd></span></td><td>Any quote</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>b</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>b</kbd></span></td><td>Any bracket</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>t</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>t</kbd></span></td><td>HTML or XML tag</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>d</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>d</kbd></span></td><td>Digits</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>e</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>e</kbd></span></td><td>Part of a CamelCase or snake_case word</td></tr>
+          <tr><td><span class="seq"><kbd>a</kbd><kbd>g</kbd></span><span class="or">or</span><span class="seq"><kbd>i</kbd><kbd>g</kbd></span></td><td>Whole file</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="toggles">
+      <h2 id="toggles">Toggles</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Turns on or off</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>f</kbd></span></td><td>Format on save, everywhere (<kbd>F</kbd> for this buffer only)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>d</kbd></span></td><td>Diagnostics</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>h</kbd></span></td><td>Inlay hints</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>s</kbd></span></td><td>Spell checking</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>w</kbd></span></td><td>Line wrapping</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>l</kbd></span></td><td>Line numbers (<kbd>L</kbd> for relative numbers)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>c</kbd></span></td><td>Conceal, such as hidden Markdown syntax</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>T</kbd></span></td><td>Treesitter highlighting</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>g</kbd></span></td><td>Indent guides</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>G</kbd></span></td><td>Git signs in the sign column</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>a</kbd></span></td><td>Animations</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>S</kbd></span></td><td>Smooth scrolling</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>D</kbd></span></td><td>Dimming of code outside the current scope</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>b</kbd></span></td><td>Dark or light background</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>A</kbd></span></td><td>Tab line</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="session">
+      <h2 id="session">Terminal, sessions and plugins</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Ctrl+/</kbd></span></td><td>Terminal (root dir), on or off; also works inside the terminal</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>f</kbd><kbd>t</kbd></span></td><td>Terminal (root dir; <kbd>T</kbd> for cwd)</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>q</kbd><kbd>s</kbd></span></td><td>Restore the session of this directory</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>q</kbd><kbd>l</kbd></span></td><td>Restore the last session</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>q</kbd><kbd>S</kbd></span></td><td>Pick a session</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>q</kbd><kbd>d</kbd></span></td><td>Don't save the current session on exit</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>q</kbd><kbd>q</kbd></span></td><td>Quit all</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>l</kbd></span></td><td>Lazy, the plugin manager</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>L</kbd></span></td><td>LazyVim changelog</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="extras">
+      <h2 id="extras">Keys from the extras</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead>
+        <tbody>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>a</kbd><kbd>c</kbd></span></td><td>Claude Code: open or close</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>a</kbd><kbd>f</kbd></span></td><td>Claude Code: focus its window</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>a</kbd><kbd>r</kbd></span></td><td>Claude Code: resume an earlier conversation</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>a</kbd><kbd>C</kbd></span></td><td>Claude Code: continue the last conversation</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>a</kbd><kbd>b</kbd></span></td><td>Claude Code: add the current buffer as context</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>a</kbd><kbd>s</kbd></span></td><td>Claude Code: send the selection <span class="mode">visual mode</span></td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>a</kbd><kbd>a</kbd></span><span class="or">or</span><span class="seq"><kbd>d</kbd></span></td><td>Claude Code: accept or reject a proposed diff</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>h</kbd></span></td><td>C/C++: switch between source and header</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>p</kbd></span></td><td>Markdown: preview in the browser</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>u</kbd><kbd>m</kbd></span></td><td>Markdown: rendered view on or off</td></tr>
+          <tr><td><span class="seq"><kbd>Space</kbd><kbd>c</kbd><kbd>v</kbd></span></td><td>Python: select a virtual environment</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" data-filter-section aria-labelledby="commands">
+      <h2 id="commands">Commands</h2>
+      <table class="keys">
+        <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>:Lazy</code></td><td>Plugin manager. Inside it: <kbd>U</kbd> update, <kbd>S</kbd> sync, <kbd>X</kbd> clean, <kbd>C</kbd> check, <kbd>L</kbd> log, <kbd>R</kbd> restore the versions in <code>lazy-lock.json</code>, <kbd>P</kbd> profile, <kbd>?</kbd> help</td></tr>
+          <tr><td><code>:LazyExtras</code></td><td>List the extras; <kbd>x</kbd> on a line turns it on or off, then restart Neovim</td></tr>
+          <tr><td><code>:LazyHealth</code></td><td>Health check of LazyVim and all plugins</td></tr>
+          <tr><td><code>:Mason</code></td><td>Install and update language servers, formatters and linters</td></tr>
+          <tr><td><code>:LazyFormatInfo</code></td><td>Which formatters run on this buffer</td></tr>
+          <tr><td><code>:LazyRoot</code></td><td>Show the detected root dirs</td></tr>
+          <tr><td><code>:checkhealth</code></td><td>Neovim's own health checks</td></tr>
+          <tr><td><code>:help quickref</code></td><td>Neovim's built-in quick reference of all standard Vim keys</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section" aria-labelledby="config">
+      <h2 id="config">Config</h2>
+      <p>Everything lives in <code>~/.config/nvim</code>. LazyVim loads its defaults first, then these files.</p>
+<pre><code>~/.config/nvim/
+├── init.lua            bootstraps lazy.nvim
+├── lazyvim.json        enabled extras, written by :LazyExtras
+├── lazy-lock.json      exact plugin commits, written by :Lazy
+└── lua/
+    ├── config/
+    │   ├── lazy.lua      lazy.nvim setup
+    │   ├── options.lua   your options
+    │   ├── keymaps.lua   your keymaps
+    │   └── autocmds.lua  your autocommands
+    └── plugins/        one or more files of plugin specs</code></pre>
+
+      <h3>Options</h3>
+<pre><code>-- lua/config/options.lua
+vim.opt.relativenumber = false  -- absolute line numbers
+vim.opt.colorcolumn = "100"     -- show a line-length ruler
+vim.g.autoformat = false        -- no format on save (Space u f toggles)</code></pre>
+
+      <h3>Keymaps</h3>
+      <p>The <code>desc</code> is what which-key shows.</p>
+<pre><code>-- lua/config/keymaps.lua
+vim.keymap.set("n", "&lt;leader&gt;mm", "&lt;cmd&gt;make&lt;cr&gt;", { desc = "Run make" })</code></pre>
+
+      <h3>Plugins</h3>
+      <p>Each file in <code>lua/plugins/</code> returns a list of specs. A spec for a plugin LazyVim already has is merged into the default one.</p>
+<pre><code>-- lua/plugins/colorscheme.lua
+return {
+  { "LazyVim/LazyVim", opts = { colorscheme = "catppuccin" } },
+}</code></pre>
+<pre><code>-- lua/plugins/lsp.lua: add a language server, Mason installs it
+return {
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        bashls = {},
+      },
+    },
+  },
+}</code></pre>
+<pre><code>-- lua/plugins/disabled.lua: switch a default plugin off
+return {
+  { "folke/flash.nvim", enabled = false },
+}</code></pre>
+      <p>For a whole language or tool, look in <code>:LazyExtras</code> first: an extra brings the server, formatter, linter and keys together.</p>
+    </section>
+
+    <section class="section" aria-labelledby="links">
+      <h2 id="links">Links</h2>
+      <ul class="links">
+        <li><a href="https://www.lazyvim.org/keymaps">LazyVim keymaps</a> <span>the full list, including extras not used here</span></li>
+        <li><a href="https://www.lazyvim.org/extras">LazyVim extras</a> <span>what each extra adds</span></li>
+        <li><a href="https://www.lazyvim.org/configuration">LazyVim configuration</a> <span>options, keymaps, plugins and lazy-loading</span></li>
+        <li><a href="https://github.com/LazyVim/LazyVim">LazyVim source</a> <span>the default keymaps are in <code>lua/lazyvim/config/keymaps.lua</code></span></li>
+        <li><a href="https://lazy.folke.io/">lazy.nvim</a> <span>the plugin spec reference</span></li>
+        <li><a href="https://github.com/folke/snacks.nvim">snacks.nvim</a> <span>picker, explorer, terminal, toggles</span></li>
+        <li><a href="https://cmp.saghen.dev/">blink.cmp</a> <span>completion</span></li>
+        <li><a href="https://github.com/folke/flash.nvim">flash.nvim</a> <span>jumping with labels</span></li>
+        <li><a href="https://github.com/nvim-mini/mini.ai">mini.ai</a> <span>the text objects</span></li>
+        <li><a href="https://github.com/coder/claudecode.nvim">claudecode.nvim</a> <span>Claude Code integration</span></li>
+        <li><a href="https://neovim.io/doc/user/quickref.html">Neovim quick reference</a> <span>the standard Vim keys</span></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <p>AlphaOx42 lab notes</p>
+      <p><a href="https://github.com/AlphaOx42/alphaox42.github.io">Source on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

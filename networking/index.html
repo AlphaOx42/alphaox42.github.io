@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Networking for an Embedded Linux Developer | AlphaOx42 lab notes</title>
+  <meta name="description" content="A hands-on networking course built around a real home lab. The course website is coming soon.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<!-- Placeholder. The course's publish workflow replaces this whole folder with the built course site. -->
+<body style="--accent: var(--cyan)">
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner wrap">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>AlphaOx42</a>
+      <nav aria-label="Topics">
+        <ul class="nav-links">
+          <li><a href="../networking/" aria-current="page">Networking</a></li>
+          <li><a href="../embedded-linux/">Embedded Linux</a></li>
+          <li><a href="../devops/">DevOps</a></li>
+          <li><a href="../quickref/">Quick refs</a></li>
+        </ul>
+      </nav>
+      <a class="nav-gh" href="https://github.com/AlphaOx42/alphaox42.github.io">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href="../">All topics</a></li>
+          <li aria-current="page">Networking</li>
+        </ol>
+      </nav>
+      <h1>Networking for an Embedded Linux Developer</h1>
+      <p class="lead">A hands-on course that starts from a real problem: running Home Assistant in a Proxmox VM on a host whose only uplink is Wi-Fi.</p>
+      <p class="status status-wip"><span class="led"></span>Coming soon. The course is written and its labs are tested; the website is being built.</p>
+    </div>
+
+    <section class="section" aria-labelledby="how">
+      <h2 id="how">How it works</h2>
+      <p>Each module is a notebook. Its labs run as root inside a throwaway VM or an unprivileged network sandbox, where Linux network namespaces stand in for hosts, switches and routers. Every lab is built, watched with <code>tcpdump</code>, then broken on purpose so the symptoms become familiar.</p>
+    </section>
+
+    <section class="section" aria-labelledby="outline">
+      <h2 id="outline">What the course covers</h2>
+      <ol class="outline">
+        <li>
+          <span class="step">A</span>
+          <div class="what">
+            <strong>How a packet travels</strong>
+            <span>Predict the path of any packet, and its MAC and IP addresses at each hop.</span>
+            <ul>
+              <li>0 Lab setup</li>
+              <li>1 The local link</li>
+              <li>2 Bridges</li>
+              <li>3 Routing</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="step">B</span>
+          <div class="what">
+            <strong>Embedded Linux networking</strong>
+            <span>Bring up, reach and debug a board without guessing.</span>
+            <ul>
+              <li>4 TCP and UDP</li>
+              <li>5 DHCP, DNS, mDNS</li>
+              <li>6 Embedded toolbox</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="step">C</span>
+          <div class="what">
+            <strong>The Proxmox setup</strong>
+            <span>Rebuild the home lab so it is robust and documented.</span>
+            <ul>
+              <li>7 NAT and conntrack</li>
+              <li>8 nftables firewalls</li>
+              <li>9 Capstone</li>
+            </ul>
+          </div>
+        </li>
+        <li>
+          <span class="step">D</span>
+          <div class="what">
+            <strong>Home network</strong>
+            <span>Make every exposure a deliberate choice.</span>
+            <ul>
+              <li>10 Hardening with a FRITZ!Box</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <p>AlphaOx42 lab notes</p>
+      <p><a href="https://github.com/AlphaOx42/alphaox42.github.io">Source on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>

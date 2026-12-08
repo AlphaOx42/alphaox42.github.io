@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Embedded Linux | AlphaOx42 lab notes</title>
+  <meta name="description" content="Notes from building an embedded Linux system piece by piece, from cross-toolchain to verified secure boot. In progress.">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body style="--accent: var(--amber)">
+  <div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="nav-inner wrap">
+      <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"></span>AlphaOx42</a>
+      <nav aria-label="Topics">
+        <ul class="nav-links">
+          <li><a href="../networking/">Networking</a></li>
+          <li><a href="../embedded-linux/" aria-current="page">Embedded Linux</a></li>
+          <li><a href="../devops/">DevOps</a></li>
+          <li><a href="../quickref/">Quick refs</a></li>
+        </ul>
+      </nav>
+      <a class="nav-gh" href="https://github.com/AlphaOx42/alphaox42.github.io">GitHub <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8.5 7H17v8.5"/></svg></a>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a href="../">All topics</a></li>
+          <li aria-current="page">Embedded Linux</li>
+        </ol>
+      </nav>
+      <h1>Embedded Linux</h1>
+      <p class="lead">Notes and worked examples from building an embedded Linux system piece by piece: first by hand, then with Buildroot, up to a verified secure boot chain.</p>
+      <p class="status status-wip"><span class="led"></span>In progress: phase 0. Notes will appear here as each phase is finished.</p>
+    </div>
+
+    <section class="section" aria-labelledby="targets">
+      <h2 id="targets">Targets</h2>
+      <p>Each step is done on QEMU first, following <cite>Mastering Embedded Linux Programming</cite> (3rd edition), and then repeated on real hardware: an STM32MP157C-DK2 board with a Cortex-A7 and a Cortex-M4 core.</p>
+    </section>
+
+    <section class="section" aria-labelledby="phases">
+      <h2 id="phases">Phases</h2>
+      <ol class="outline">
+        <li>
+          <span class="step">0</span>
+          <p class="what"><strong>Foundations</strong><span>Cross-toolchains with crosstool-NG, a kernel built from source, a BusyBox initramfs and an NFS root filesystem, all by hand.</span></p>
+        </li>
+        <li>
+          <span class="step">1</span>
+          <p class="what"><strong>Buildroot</strong><span>A minimal custom image built with Buildroot, and how it compares with Yocto.</span></p>
+        </li>
+        <li>
+          <span class="step">2</span>
+          <p class="what"><strong>Boot chain</strong><span>Every stage that runs before Linux on the STM32MP1, from TF-A to U-Boot.</span></p>
+        </li>
+        <li>
+          <span class="step">3</span>
+          <p class="what"><strong>Kernel and device tree</strong><span>Kernel drivers written from scratch, and the Cortex-M4 coprocessor driven through remoteproc and RPMsg.</span></p>
+        </li>
+        <li>
+          <span class="step">4</span>
+          <p class="what"><strong>Secure boot</strong><span>Hardware-verified boot on two vendor platforms, with TrustZone and OP-TEE.</span></p>
+        </li>
+        <li>
+          <span class="step">5</span>
+          <p class="what"><strong>Production hardening</strong><span>The technical controls that the EU Cyber Resilience Act expects from an embedded Linux product.</span></p>
+        </li>
+        <li>
+          <span class="step">6</span>
+          <p class="what"><strong>Capstone</strong><span>A secure edge node that combines all phases in one device.</span></p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot">
+      <p>AlphaOx42 lab notes</p>
+      <p><a href="https://github.com/AlphaOx42/alphaox42.github.io">Source on GitHub</a></p>
+    </div>
+  </footer>
+</body>
+</html>
